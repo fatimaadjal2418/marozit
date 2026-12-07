@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marozita – Pizza & Café</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pine:#0d2b25; --pine2:#143a32; --saffron:#f4b73f; --tomato:#e04a2f;
+  --pistachio:#e4ecd4; --espresso:#2a170f; --rose:#f2a7a0;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Outfit',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--pine);color:var(--pistachio);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--saffron);outline-offset:3px}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px 6vw;background:linear-gradient(var(--pine),transparent)}
+.logo{font-family:var(--serif);font-size:1.9rem;font-weight:700;color:var(--saffron);letter-spacing:.04em}
+nav ul{display:flex;gap:28px;list-style:none;font-size:.95rem}
+nav ul a{opacity:.85;transition:.3s}
+nav ul a:hover{opacity:1;color:var(--saffron)}
+.cart{background:var(--saffron);color:var(--espresso);border:0;border-radius:40px;padding:8px 18px;font:600 .9rem var(--sans);cursor:pointer;transition:transform .25s}
+.cart:hover{transform:scale(1.07)}
+.cart.bump{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.25)}}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:30px;padding:110px 6vw 60px;position:relative;
+  background:radial-gradient(circle at 78% 45%,var(--pine2),var(--pine) 65%)}
+.hero h1{font-family:var(--serif);font-size:clamp(3.2rem,8vw,7rem);line-height:.95;font-weight:700}
+.hero h1 span{display:block;font-style:italic;font-weight:500;color:var(--saffron)}
+.hero p{max-width:440px;margin:24px 0 32px;font-weight:300;font-size:1.1rem;opacity:.9}
+.btn{display:inline-block;padding:14px 32px;border-radius:40px;font-weight:600;transition:.3s;border:1px solid var(--saffron)}
+.btn.fill{background:var(--saffron);color:var(--espresso)}
+.btn.fill:hover{background:var(--tomato);border-color:var(--tomato);color:#fff;transform:translateY(-3px)}
+.btn.line{margin-left:10px;color:var(--saffron)}
+.btn.line:hover{background:var(--saffron);color:var(--espresso)}
+.hero-copy>*{animation:rise 1s both}
+.hero-copy p{animation-delay:.25s}.hero-copy .btns{animation:rise 1s .5s both}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+
+/* PIZZA */
+.stage{position:relative;aspect-ratio:1;max-width:520px;width:100%;margin:auto}
+.pizza{position:absolute;inset:6%;border-radius:50%;animation:spin 40s linear infinite;
+  background:
+   radial-gradient(circle at 30% 30%,#fff3 0 6%,transparent 7%),
+   radial-gradient(circle,#f6d27a 0 52%,#e8a33d 53% 78%,#c97a2a 79% 86%,#8c4a17 87%);
+  box-shadow:0 40px 90px #000a,inset 0 0 40px #0006}
+.pizza i{position:absolute;font-style:normal;font-size:clamp(1.5rem,4vw,2.6rem);filter:drop-shadow(0 4px 4px #0006)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.float{position:absolute;font-size:clamp(2.5rem,7vw,4.5rem);animation:float 6s ease-in-out infinite;filter:drop-shadow(0 12px 14px #0008)}
+.f1{top:-2%;right:4%}.f2{bottom:2%;left:-2%;animation-delay:-2s}.f3{top:40%;right:-6%;animation-delay:-4s}
+@keyframes float{50%{transform:translateY(-22px) rotate(8deg)}}
+.steam{position:absolute;bottom:14%;left:6%;width:60px;height:80px;pointer-events:none}
+.steam b{position:absolute;bottom:0;width:10px;height:50px;border-radius:50%;background:#fff5;filter:blur(8px);animation:steam 3s infinite}
+.steam b:nth-child(2){left:20px;animation-delay:1s}.steam b:nth-child(3){left:40px;animation-delay:2s}
+@keyframes steam{0%{transform:translateY(0) scaleX(1);opacity:0}30%{opacity:.8}100%{transform:translateY(-70px) scaleX(2.5);opacity:0}}
+
+/* MARQUEE */
+.marquee{background:var(--saffron);color:var(--espresso);overflow:hidden;white-space:nowrap;padding:14px 0;font-family:var(--serif);font-size:1.5rem;font-weight:700}
+.marquee div{display:inline-block;animation:slide 28s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+section{padding:100px 6vw}
+h2{font-family:var(--serif);font-size:clamp(2.4rem,5vw,4rem);font-weight:700;margin-bottom:12px}
+.sub{opacity:.75;max-width:520px;margin-bottom:40px;font-weight:300}
+
+/* MENU */
+#menu{background:var(--pistachio);color:var(--espresso)}
+#menu h2{color:var(--pine)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px}
+.tab{border:1.5px solid var(--pine);background:transparent;color:var(--pine);padding:10px 24px;border-radius:40px;font:600 .95rem var(--sans);cursor:pointer;transition:.3s}
+.tab:hover{background:var(--rose)}
+.tab.on{background:var(--pine);color:var(--saffron)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px}
+.card{background:#fff;border-radius:22px;padding:28px 24px;position:relative;overflow:hidden;
+  box-shadow:0 14px 30px #2a170f1f;transition:transform .35s,box-shadow .35s;animation:pop .5s both}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--tomato),var(--saffron))}
+.card:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 26px 40px #2a170f33}
+@keyframes pop{from{opacity:0;transform:scale(.9) translateY(20px)}}
+.emo{font-size:3.2rem;display:block;transition:transform .4s}
+.card:hover .emo{transform:scale(1.2) rotate(12deg)}
+.card h3{font-family:var(--serif);font-size:1.6rem;margin:10px 0 4px;color:var(--pine)}
+.card p{font-size:.9rem;opacity:.75;min-height:44px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.price{font-weight:600;font-size:1.15rem;color:var(--tomato)}
+.add{width:42px;height:42px;border-radius:50%;border:0;background:var(--pine);color:var(--saffron);font-size:1.4rem;cursor:pointer;transition:.3s}
+.add:hover{background:var(--tomato);color:#fff;transform:rotate(90deg)}
+
+/* ABOUT */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;background:var(--espresso)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.stats div{border-left:2px solid var(--saffron);padding-left:14px}
+.stats strong{font-family:var(--serif);font-size:2.6rem;color:var(--saffron);display:block;line-height:1}
+.blob{aspect-ratio:1;max-width:420px;margin:auto;font-size:9rem;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--tomato),var(--saffron));border-radius:62% 38% 55% 45%/48% 58% 42% 52%;
+  animation:morph 9s ease-in-out infinite;box-shadow:0 30px 70px #0008}
+@keyframes morph{50%{border-radius:40% 60% 38% 62%/60% 42% 58% 40%;transform:rotate(6deg)}}
+
+/* RESERVATION */
+#reserve{background:linear-gradient(135deg,var(--pine2),var(--pine))}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:680px}
+input,select{background:#ffffff12;border:1px solid #e4ecd455;border-radius:14px;padding:14px 16px;color:var(--pistachio);font:400 1rem var(--sans)}
+input::placeholder{color:#e4ecd499}
+select option{color:#000}
+form .full{grid-column:1/-1}
+form button{grid-column:1/-1;cursor:pointer}
+#msg{margin-top:20px;color:var(--saffron);font-family:var(--serif);font-size:1.5rem;min-height:2rem}
+
+footer{background:#081a16;text-align:center;padding:40px 6vw;font-size:.9rem;opacity:.9}
+footer .logo{display:block;margin-bottom:8px}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,120px);background:var(--saffron);color:var(--espresso);padding:12px 26px;border-radius:40px;font-weight:600;transition:.4s;z-index:30}
+.toast.show{transform:translate(-50%,0)}
+
+@media(max-width:800px){
+  nav ul{display:none}
+  .hero,.about{grid-template-columns:1fr;text-align:center}
+  .hero p{margin-inline:auto}
+  .hero{padding-top:100px}
+  .btn.line{margin:12px 0 0}
+  form{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#top">Marozita</a>
+  <ul><li><a href="#menu">Menu</a></li><li><a href="#about">Notre maison</a></li><li><a href="#reserve">Réserver</a></li></ul>
+  <button class="cart" id="cart" aria-label="Panier">🛒 <span id="count">0</span></button>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-copy">
+    <h1>Pizza au feu de bois<span>et café d'exception</span></h1>
+    <p>Une pâte levée 48 heures, des tomates mûries au soleil et un café torréfié chaque matin. Bienvenue chez Marozita.</p>
+    <div class="btns"><a class="btn fill" href="#menu">Voir le menu</a><a class="btn line" href="#reserve">Réserver une table</a></div>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="pizza">
+      <i style="top:18%;left:42%">🍅</i><i style="top:34%;left:20%">🌿</i><i style="top:30%;left:62%">🧀</i>
+      <i style="top:56%;left:34%">🍄</i><i style="top:60%;left:62%">🌶️</i><i style="top:45%;left:44%">🍅</i>
+      <i style="top:76%;left:46%">🌿</i><i style="top:12%;left:22%">🧀</i>
+    </div>
+    <span class="float f1">☕</span><span class="float f2">🍷</span><span class="float f3">🥐</span>
+    <div class="steam"><b></b><b></b><b></b></div>
+  </div>
+</header>
+
+<div class="marquee"><div id="mq"></div></div>
+
+<section id="menu">
+  <h2>Notre menu</h2>
+  <p class="sub">Choisissez une catégorie et ajoutez vos envies au panier.</p>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="about" id="about">
+  <div>
+    <h2>Une maison, deux passions</h2>
+    <p class="sub">Le four à bois d'un côté, la machine à espresso de l'autre. Chez Marozita, on cuisine lentement et on sert avec le sourire, du petit-déjeuner jusqu'au dernier café de la soirée.</p>
+    <div class="stats">
+      <div><strong data-n="25">0</strong>variétés de pizza</div>
+      <div><strong data-n="12">0</strong>cafés d'origine</div>
+      <div><strong data-n="48">0</strong>heures de pâte</div>
+    </div>
+  </div>
+  <div class="blob" aria-hidden="true">🍕</div>
+</section>
+
+<section id="reserve">
+  <h2>Réservez votre table</h2>
+  <p class="sub">Dites-nous quand vous venez, on s'occupe du reste.</p>
+  <form id="form">
+    <input class="full" name="n" placeholder="Votre nom" required>
+    <input type="tel" name="t" placeholder="Téléphone" required>
+    <input type="date" name="d" required>
+    <input type="time" name="h" required>
+    <select name="p"><option>2 personnes</option><option>3 personnes</option><option>4 personnes</option><option>5 à 8 personnes</option></select>
+    <button class="btn fill" type="submit">Confirmer la réservation</button>
+  </form>
+  <div id="msg" role="status"></div>
+</section>
+
+<footer>
+  <span class="logo">Marozita</span>
+  Ouvert tous les jours, 8h – 23h<br>© 2026 Marozita. Tous droits réservés.
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const MENU={
+  "Pizzas":[
+    ["🍕","Margherita","Tomate San Marzano, mozzarella, basilic frais",900],
+    ["🍕","Marozita","Notre signature : poulet fumé, champignons, mozzarella, olives",1300],
+    ["🌶️","Diavola","Salami piquant, piments, mozzarella, huile pimentée",1200],
+    ["🧀","Quatre fromages","Mozzarella, gorgonzola, chèvre, parmesan",1400],
+    ["🍄","Végétarienne","Poivrons, courgettes, champignons, oignons rouges",1000],
+    ["🐟","Tonno","Thon, câpres, oignons, olives noires",1250]],
+  "Cafés":[
+    ["☕","Espresso","Intense, court, torréfié chaque matin",250],
+    ["🥛","Cappuccino","Mousse de lait soyeuse, cacao",350],
+    ["🍫","Mocha","Espresso, chocolat noir, crème fouettée",450],
+    ["🧊","Café glacé","Cold brew, glaçons, sirop de vanille",420],
+    ["🍯","Latte miel","Lait chaud, espresso, miel de montagne",430]],
+  "Plats":[
+    ["🍝","Pâtes carbonara","Spaghetti, crème, lardons, parmesan",1100],
+    ["🥗","Salade César","Poulet grillé, croûtons, parmesan",950],
+    ["🍔","Burger Marozita","Bœuf, cheddar, oignons caramélisés, frites",1300],
+    ["🥪","Panini poulet","Poulet, mozzarella, pesto, tomates séchées",850],
+    ["🍗","Poulet grillé","Herbes de Provence, légumes rôtis",1500]],
+  "Boissons":[
+    ["🍊","Jus d'orange frais","Pressé minute",400],
+    ["🍓","Smoothie fraise","Fraises, banane, yaourt",500],
+    ["🍋","Citronnade menthe","Citron, menthe, glaçons pilés",350],
+    ["🫖","Thé à la menthe","Thé vert, menthe fraîche, plateau",300],
+    ["🥤","Mojito sans alcool","Citron vert, menthe, soda",480]],
+  "Desserts":[
+    ["🍰","Tiramisu","Mascarpone, café, cacao",550],
+    ["🥞","Crêpe Nutella","Crêpe fine, noisettes",450],
+    ["🍨","Coupe glacée","Trois boules, chantilly, coulis",600],
+    ["🧁","Fondant chocolat","Cœur coulant, glace vanille",650]]
+};
+const $=s=>document.querySelector(s);
+let count=0;
+
+// menu
+const tabs=$("#tabs"),grid=$("#grid");
+function show(cat){
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.c===cat));
+  grid.innerHTML=MENU[cat].map((m,i)=>`
+    <article class="card" style="animation-delay:${i*70}ms">
+      <span class="emo">${m[0]}</span><h3>${m[1]}</h3><p>${m[2]}</p>
+      <div class="row"><span class="price">${m[3]} DA</span>
+      <button class="add" aria-label="Ajouter ${m[1]}" data-n="${m[1]}">+</button></div>
+    </article>`).join("");
+}
+Object.keys(MENU).forEach(c=>{
+  const b=document.createElement("button");
+  b.className="tab";b.textContent=c;b.dataset.c=c;b.onclick=()=>show(c);tabs.appendChild(b);
+});
+show("Pizzas");
+
+// cart + toast
+let tt;
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("show"),1800)}
+grid.addEventListener("click",e=>{
+  const b=e.target.closest(".add");if(!b)return;
+  $("#count").textContent=++count;
+  const c=$("#cart");c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump");
+  toast(b.dataset.n+" ajouté au panier");
+});
+$("#cart").onclick=()=>toast(count?count+" article(s) dans votre panier":"Votre panier est vide");
+
+// marquee
+const words=["Pizza au feu de bois","Café d'exception","Desserts maison","Jus frais","Fait avec amour"];
+$("#mq").innerHTML=(words.join(" ✦ ")+" ✦ ").repeat(4);
+
+// counters (when visible)
+document.querySelectorAll("[data-n]").forEach(el=>{
+  new IntersectionObserver((es,o)=>es.forEach(en=>{
+    if(!en.isIntersecting)return;o.disconnect();
+    const n=+el.dataset.n;let v=0;
+    const id=setInterval(()=>{v++;el.textContent=v;if(v>=n)clearInterval(id)},1400/n);
+  }),{threshold:.6}).observe(el);
+});
+
+// reservation
+$("#form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const f=new FormData(e.target);
+  $("#msg").textContent="Merci "+f.get("n")+" ! Table réservée le "+f.get("d")+" à "+f.get("h")+".";
+  e.target.reset();
+});
+</script>
+</body>
+</html>
